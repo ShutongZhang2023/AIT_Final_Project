@@ -81,7 +81,7 @@ An Example Comment:
 
 /forum/specificAnimeName - page for showing all comments to a sepcific anime and adding new comments
 
-![list](documentation/forum-addnew.png)
+![list](documentation/forum-comment.png)
 
 ## Site map
 
