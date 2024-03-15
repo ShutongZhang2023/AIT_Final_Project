@@ -10,8 +10,6 @@ Anime Tracking Assistant is a web app that allows users to keep track of the ani
 
 ## Data Model
 
-(__TODO__: a description of your application's data and their relationships to each other) 
-
 The application will store Users, Animes and Comments
 
 * users can have multiple animes (via references)
