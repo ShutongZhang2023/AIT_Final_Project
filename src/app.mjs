@@ -1,6 +1,11 @@
+import './config.mjs';
+import './db.mjs';
 import express from 'express'
 import path from 'path'
 import { fileURLToPath } from 'url';
+import { v4 } from 'uuid';
+import mongoose from 'mongoose';
+import session from 'express-session';
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);

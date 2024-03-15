@@ -1,0 +1,22 @@
+{
+  "name": "final-project-shutongzhang2023",
+  "version": "1.0.0",
+  "description": "For the anime lovers, a single season can involve following many anime series. Most anime update weekly, and I often find myself unable to remember the specific dates of these updates, leading to instances where I excitedly open a streaming app only to be disappointed by the absence of new episodes. This is where an Anime Tracking Assistant comes in handy.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.3",
+    "express-session": "^1.18.0",
+    "hbs": "^4.2.0",
+    "mongoose": "^8.2.1",
+    "url": "^0.11.3",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}
