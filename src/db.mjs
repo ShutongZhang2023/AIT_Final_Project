@@ -29,11 +29,4 @@ const User = mongoose.model('User', UserSchema);
 const Anime = mongoose.model('Anime', AnimeSchema);
 const Comment = mongoose.model('Comment', CommentSchema);
 
-// my schema goes here!
-const Movie = new mongoose.Schema({
-    title: { type: String, required: true },
-    director: { type: String, required: true },
-    year: { type: Number, required: true }
-});
-
-mongoose.model('Movie', Movie);
+export { User, Anime, Comment };

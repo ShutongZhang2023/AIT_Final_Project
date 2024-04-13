@@ -2,13 +2,21 @@ import './config.mjs';
 import './db.mjs';
 import express from 'express'
 import path from 'path'
-import { fileURLToPath } from 'url';
+import url from 'url'
 import { v4 } from 'uuid';
 import mongoose from 'mongoose';
-import session from 'express-session';
+await mongoose.connect(process.env.DSN)
 
-const app = express();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+//create express
+const app = express()
 
+//serve static file
+const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
+app.use(express.static(path.join(__dirname, 'public')))
+
+// add api routes to /api
+import apiRoutes from './routes/apiRoutes.mjs'
+app.use('/api', apiRoutes)
+
+//listen
 app.listen(process.env.PORT || 3000);

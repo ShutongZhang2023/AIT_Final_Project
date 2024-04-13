@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Tracking Assistant</title>
+    <link rel="stylesheet" href="following.css">
+</head>
+
+<body>
+    <script src="./following.js" defer type="module"></script>
+    <div class="nav">
+        <h1>Anime Tracking Assistant</h1>
+        <div class="navButton">
+            <button>Calendar</button>
+            <button>Following List</button>
+            <button>Forum</button>
+        </div>
+    </div>
+
+    <div class="search">
+        <form method="POST" action="">
+            <input class="searchBox" placeholder="Try to find anime already exist" type="text" name="searchAnime" value="">
+            <input class="allButton" type="submit" value="Search">
+        </form>
+    </div>
+    <div class="standard" id="showTable">
+        <!-- <div class="animeSearch">
+            <div>anime name...</div>
+            <button>Add</button>
+        </div>
+        <div class="animeSearch">
+            <div>anime name...</div>
+            <button>Add</button>
+        </div> -->
+    </div>
+    <button id="create">Create New Anime</button>
+    <button id="show">Show All Anime</button>
+    <div class="standard" id="allAnime"></div>
+    <div class="standard" id="formToCreate">
+        <form method="POST" action="">
+            <div class="formele">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" class="inputBox" style="width: 400px;">
+            </div>
+            <div class="formele">
+                <label for="starting-time">Starting time:</label>
+                <input type="date" id="starting-time" name="starting-time" class="inputBox">
+            </div>
+            <div class="formele">
+                <label for="update-date">Update Date:</label>
+                <select id="update-date" name="update-date" class="inputBox">
+                    <option value="monday">Monday</option>
+                    <option value="tuesday">Tuesday</option>
+                    <option value="wednesday">Wednesday</option>
+                    <option value="thursday">Thursday</option>
+                    <option value="friday">Friday</option>
+                    <option value="saturday">Saturday</option>
+                    <option value="sunday">Sunday</option>
+                </select>
+            </div>
+            <div class="formele">
+                <label for="total-episodes">Total Episodes:</label>
+                <input type="number" id="total-episodes" name="total-episodes" class="inputBox">
+            </div>
+            <!-- <div class="formele">
+                <label for="cover">Cover:</label>
+                <input type="file" id="cover" name="cover" class="inputBox">
+            </div> -->
+            <div class="formele" style="display: flex; justify-content: center;">
+                <input type="submit" value="Submit" class="allButton" id="formSubmit">
+            </div>
+        </form>
+    </div>
+
+
+
+</body>
+
+</html>
