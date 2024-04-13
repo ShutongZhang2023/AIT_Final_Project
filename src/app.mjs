@@ -19,4 +19,7 @@ import apiRoutes from './routes/apiRoutes.mjs'
 app.use('/api', apiRoutes)
 
 //listen
-app.listen(process.env.PORT || 3000);
+const PORT = process.env.PORT || 23189;
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});

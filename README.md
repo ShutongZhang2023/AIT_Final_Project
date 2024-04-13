@@ -100,6 +100,8 @@ An Example Comment:
     * Used Semantic UI to build beautiful, responsive Web interfaces
 * (6 points) React
     * used react as the frontend framework to improve development efficiency
+* (3 points) AJAX
+
 
 13 points total out of 10 required points
 
