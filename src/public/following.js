@@ -49,8 +49,9 @@ async function handleAdd(evt){
     const startingTime = document.getElementById('starting-time').value;
     const day = document.getElementById('update-date').value;
     const episodesNum = parseInt(document.getElementById('total-episodes').value, 10);
+    const cover = document.getElementById('cover').value;
 
-    if (!name || !startingTime || !day || episodesNum === null) {
+    if (!name || !startingTime || !day || episodesNum === null || !cover) {
         const alert = document.createElement('div');
         alert.className = "standard";
         const alertContent = document.createTextNode("Information Missing");
@@ -64,7 +65,8 @@ async function handleAdd(evt){
         name: name,
         startingTime: new Date(startingTime),
         day: day,
-        episodesNum: episodesNum
+        episodesNum: episodesNum,
+        imageUrl: cover
     };
 
     const options = {
@@ -75,11 +77,15 @@ async function handleAdd(evt){
         body: JSON.stringify(animeData)
     };
 
+
     const res = await fetch('/api/addAnime', options);
     const result = await res.json();
     if (result.data) {
+        //删除form中的数据
         const form = document.querySelector("#formToCreate");
         form.style.display = "none";
+        document.getElementById('animeForm').reset();
+
         const alert = document.createElement('div');
         alert.className = "standard";
         const alertContent = document.createTextNode("Successfully added anime!!!");

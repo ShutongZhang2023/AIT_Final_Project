@@ -14,7 +14,8 @@ const AnimeSchema = new mongoose.Schema({
     startingTime: { type: Date },
     day: String,
     episodesNum: Number,
-    comments: [{ type: mongoose.Types.ObjectId, ref: 'Comment' }]
+    comments: [{ type: mongoose.Types.ObjectId, ref: 'Comment' }],
+    imageUrl: { type: String }
 })
 
 const CommentSchema = new mongoose.Schema({

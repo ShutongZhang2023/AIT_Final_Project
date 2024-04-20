@@ -38,7 +38,7 @@
     <button id="show">Show All Anime</button>
     <div class="standard" id="allAnime"></div>
     <div class="standard" id="formToCreate">
-        <form method="POST" action="">
+        <form method="POST" action="" id="animeForm">
             <div class="formele">
                 <label for="name">Name:</label>
                 <input type="text" id="name" name="name" class="inputBox" style="width: 400px;">
@@ -63,10 +63,10 @@
                 <label for="total-episodes">Total Episodes:</label>
                 <input type="number" id="total-episodes" name="total-episodes" class="inputBox">
             </div>
-            <!-- <div class="formele">
-                <label for="cover">Cover:</label>
-                <input type="file" id="cover" name="cover" class="inputBox">
-            </div> -->
+            <div class="formele">
+                <label for="cover">Cover URL:</label>
+                <input type="text" id="cover" name="cover" class="inputBox">
+            </div>
             <div class="formele" style="display: flex; justify-content: center;">
                 <input type="submit" value="Submit" class="allButton" id="formSubmit">
             </div>
