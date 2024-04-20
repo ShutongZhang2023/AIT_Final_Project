@@ -97,7 +97,8 @@ An Example Comment:
     * Used Selenium and Headless Chrome
     * Because I might have many pages that need to be tested multiple times, I require an automated testing method.
 * (2 points) Use a CSS framework or UI toolkit
-    * Used Semantic UI to build beautiful, responsive Web interfaces
+    * Used Bootstrap to build beautiful, responsive Web interfaces 
+    * already use it in login page
 * (6 points) React
     * used react as the frontend framework to improve development efficiency
 * (3 points) AJAX
