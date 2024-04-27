@@ -42,5 +42,5 @@ async function main() {
 
 async function handleForum(evt){
     const animeId = this.id;
-    window.location.href = `/eachforum.html?animeId=${animeId}`;
+    window.location.href = `eachForum.html?animeId=${animeId}`;
 }

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Anime Tracking Assistant</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+    <style>
+        .nav-bar {
+            background-color: rgb(226, 215, 115);
+            padding: 10px 0;
+        }
+
+        .centered {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .centered>* {
+            margin: 0 10px;
+        }
+
+        .btn {
+            width: 140px;
+            height: 30px;
+            font-size: 1em;
+            border: 2px solid black;
+            border-radius: 5px;
+            font-weight: 700;
+            color: black;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            background-color: rgb(232, 172, 60);
+            color: white;
+            border: 2px solid rgb(232, 172, 60);
+        }
+
+        #deleteBtn:hover {
+            background-color: brown;
+            border: 2px solid brown;
+        }
+
+        .animeBlock {
+            display: flex;
+            flex-direction: row;
+            border: 2px black solid;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+
+        .eachAnime {
+            border: 3px solid black;
+            border-radius: 5px;
+            margin: 10px;
+            width: 25%;
+            height: 400px;
+            width: calc(25% - 20px);
+            /* Adjust width to account for margin */
+            box-sizing: border-box;
+        }
+
+        .anime-image {
+            width: 90%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .profile-img{
+            max-width: 30%;
+            margin: 30px;
+        }
+
+        .profile-img img{
+            border: black 1px solid;
+            align-items: center;
+            width: 50px;
+        }
+
+        .text-container{
+            margin: 30px;
+            margin-left: 0;
+        }
+
+        .comment{
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .username{
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .add-comment{
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .add-comment textarea{
+            margin-bottom: 15px;
+            height: 100px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="./eachForum.js" defer type="module"></script>
+    <div class="nav-bar">
+        <div class="centered">
+            <span class="h1">Anime Tracking Assistant</span>
+        </div>
+        <div class="centered mt-4 mb-3">
+            <button class="btn" id="calendar">Calendar</button>
+            <button class="btn" id="followingList">Following List</button>
+            <button class="btn" id="Forum">Forum</button>
+        </div>
+    </div>
+
+    <div class="main" style="width: 70%; margin: 40px auto;">
+        <h2 style="text-align: center;" id="title"></h2>
+        <div id="commentBlock">
+            
+        </div>
+        
+        <div class="form-container">
+            <form class="add-comment">
+                <textarea name="text-box" placeholder="add your comments here" id="textarea"></textarea>
+                <button class="btn" style="justify-content: center;" id="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-7ymO4nGrkm372HoSbq1OY2DP4pEZnMiA+E0F3zPr+JQQtQ82gQ1HPY3QIVtztVua"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -19,10 +19,8 @@ const AnimeSchema = new mongoose.Schema({
 })
 
 const CommentSchema = new mongoose.Schema({
-    user: { type: mongoose.Types.ObjectId, ref: 'User' },
+    user: String,
     anime: { type: mongoose.Types.ObjectId, ref: 'Anime' },
-    createdAt: { type: Date, default: () => Date.now() },
-    rate: Number,
     content: String
 })
 

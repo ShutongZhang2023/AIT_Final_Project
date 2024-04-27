@@ -125,4 +125,49 @@ router.post('/deleteAnime', async (req, res) => {
     }
 })
 
+//渲染each forum
+router.get('/anime/:id', async (req, res) => {
+    try {
+        const animeId = req.params.id;
+        const anime = await Anime.findById(animeId).populate('comments').exec();
+        const commentList = anime.comments.map(comment => {
+            return {
+                user: comment.user,
+                content: comment.content
+            };
+        });
+        // Simplify the data to be returned
+        const animeDetails = {
+            name: anime.name,
+            comments: commentList
+        };
+
+        res.json({error: null, data: animeDetails});
+    } catch (e) {
+        console.log(e);
+        res.json({ error: 'Server error', data: null});
+    }
+});
+
+//add comment
+//渲染each forum
+router.post('/addComment', async (req, res) => {
+    const { id, comment } = req.body;
+    try {
+        const newComment = new Comment({
+            user: req.session.user.username,
+            anime: id,
+            content: comment
+        });
+        const savedComment = await newComment.save();
+        const anime = await Anime.findById(id);
+        anime.comments.push(savedComment._id);
+        await anime.save();
+        res.json({ error: null, data: 'Comment added successfully' });
+    } catch (e) {
+        console.log(e);
+        res.json({ error: 'Server error', data: null });
+    }
+});
+
 export default router
