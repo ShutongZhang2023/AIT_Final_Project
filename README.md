@@ -63,7 +63,7 @@ An Example Comment:
 
 ![list create](documentation/createnewaccount.png)
 
-/calendar - page that displays the update dates for all the anime a user is watching
+/calendar - page that displays the update dates for all the anime a user is watching (I don't have time to finish this one)
 
 ![list create](documentation/calendar.png)
 
@@ -93,18 +93,26 @@ An Example Comment:
 
 ## Research Topics
 
-* (5 points) Automated functional testing for all routes
-    * Used Selenium and Headless Chrome
-    * Because I might have many pages that need to be tested multiple times, I require an automated testing method.
 * (2 points) Use a CSS framework or UI toolkit
     * Used Bootstrap to build beautiful, responsive Web interfaces 
-    * already use it in login page
-* (6 points) React
+    * Use it in all page except "following-add.html"
+* (6 points) React -> It ended up not being used
     * used react as the frontend framework to improve development efficiency
-* (3 points) AJAX
+* (1 points) AJAX
+    * use AJAX for all form to reduce data transfer
+    * Transfer data and update the page.
+* (3 points) Authentication
+    * use express-session
+    * Guarantees that internal data cannot be accessed until the user logs in
+* (3 + 2 points) Use Webpack
+    * Package JavaScript, CSS, images and other resources
+    * Integrate ESLint into my workflow.
+    * Automatically runs on the entire codebase outside of node_modules when the file changes
+    ![list](documentation/webpack.png)
 
 
-13 points total out of 10 required points
+
+11 points total out of 10 required points
 
 ## [Link to Initial Main Project File](./src/app.mjs) 
 
