@@ -6,6 +6,17 @@ async function main() {
     const showBtn = document.querySelector('#show');
     showBtn.addEventListener('click', handleShowAll);
 
+    const toFollowing = document.querySelector("#followingList");
+    const toForum = document.querySelector("#Forum");
+
+    toFollowing.addEventListener('click', function () {
+        window.location.href = 'following.html';
+    });
+
+    toForum.addEventListener('click', function () {
+        window.location.href = 'forum.html';
+    });
+
     //loading data
     const table = document.querySelector("#allAnime");
     const res = await fetch('/api/addAnime');
@@ -13,12 +24,14 @@ async function main() {
     const divs = animes.map(m => {
         const animeBlock = document.createElement('div');
         animeBlock.className = "animeSearch";
+        animeBlock.id = m.id;
 
         const div = document.createElement('div');
         div.textContent = `${m.name}`;
         const button = document.createElement('button');
         const content = document.createTextNode("Add");
         button.appendChild(content);
+        button.addEventListener("click", handleAppend);
 
         animeBlock.appendChild(div);
         animeBlock.appendChild(button);
@@ -108,4 +121,39 @@ async function handleAdd(evt){
     } else {
         console.log('data was not saved')
     }
+}
+
+//handle append anime to user's database
+async function handleAppend(evt){
+    const animeId = this.parentNode.id;
+    const animeData = {
+        id: animeId
+    };
+
+    const options = {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(animeData)
+    };
+
+    const res = await fetch('/api/addAnimeToUser', options);
+    const result = await res.json();
+    let content = "";
+    if(result.error){
+        content = "Could not saved.";
+    } else {
+        if(result.data === "saved"){
+            content = "Have added this anime to your following list";
+        } else {
+            content = "This anime is already in your following list";
+        }
+    }
+    const alert = document.createElement('div');
+    alert.className = "standard";
+    const alertContent = document.createTextNode(content);
+    alert.appendChild(alertContent);
+    const body = document.querySelector("body");
+    body.appendChild(alert);
 }

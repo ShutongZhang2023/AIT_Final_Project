@@ -20,7 +20,7 @@ router.post('/login', async (req, res) => {
         if (bcrypt.compareSync(password, hash)) {
             //sucuess
             req.session.user = { username: user.username };
-            res.status(200).json({ message: "USER REGISTERED", redirectUrl: `${baseURL}/following-add.html` });
+            res.status(200).json({ message: "USER REGISTERED", redirectUrl: `${baseURL}/private/following-add.html` });
         } else {
             return res.json({ message: 'Wrong password.' });
         }
@@ -38,15 +38,15 @@ router.post('/register', async (req, res) => {
         const newUser = new User({ username, password: hash });
         const saveUser = await newUser.save();
         req.session.user = { username: username };
-        res.status(200).json({ message: "USER REGISTERED", redirectUrl: `${baseURL}/following-add.html` });
+        res.status(200).json({ message: "USER REGISTERED", redirectUrl: `${baseURL}/private/following-add.html` });
     }
 });
 
 router.post('/addAnime', async (req, res) => {
     const { name, startingTime, day, episodesNum, imageUrl } = req.body
     try {
-        const anime = new Anime({ name, startingTime, day, episodesNum, imageUrl })
-        const savedAnime = await anime.save()
+        const anime = new Anime({ name, startingTime, day, episodesNum, imageUrl });
+        const savedAnime = await anime.save();
         res.json({ error: null, data: savedAnime })
     } catch (e) {
         console.log(e)
@@ -59,6 +59,7 @@ router.get('/addAnime', async (req, res) => {
     const animes = await Anime.find(q)
     const results = animes.map(anime => {
         return {
+            id: anime._id.toString(),
             name: anime.name,
             startingTime: anime.startingTime,
             day: anime.day,
@@ -67,6 +68,61 @@ router.get('/addAnime', async (req, res) => {
         };
     });
     res.json(results);
+})
+
+//按下add的时候，向数据库的用户数据加入这个id
+router.post('/addAnimeToUser', async (req, res) => {
+    const { id } = req.body;
+    try {
+        const user = await User.findOne({ username: req.session.user.username });
+        const anime = await Anime.findById(id);
+        if (!user.animes.includes(anime._id)) {
+            user.animes.push(anime._id);
+            const savedUser = await user.save();
+            res.json({ error: null, data: "saved" });
+        } else {
+            res.json({ error: null, data: "already" });
+        }
+    } catch (e) {
+        console.log(e);
+        res.json({ error: 'could not save', data: null });
+    }
+})
+
+//发送用户数据，以便渲染following list
+router.get('/getUserInfo', async (req, res) => {
+    try{
+        const userWithAnimes = await User.findOne({ username: req.session.user.username }).populate('animes').exec();
+        const animeList = userWithAnimes.animes.map(anime => {
+            return {
+                id: anime._id,
+                name: anime.name,
+                startingTime: anime.startingTime,
+                day: anime.day,
+                episodesNum: anime.episodesNum,
+                imageUrl: anime.imageUrl
+            };
+        });
+        res.json({ error: null, data: animeList });
+    } catch(e){
+        console.log(e);
+        res.json({ error: 'Error', data: null });
+    }
+})
+
+//when "delete" clicked
+router.post('/deleteAnime', async (req, res) => {
+    const { id } = req.body
+    try {
+        const userWithAnimes = await User.findOne({ username: req.session.user.username });
+        const updatedAnimeList = userWithAnimes.animes.filter(animeId => animeId.toString() !== id);
+        userWithAnimes.animes = updatedAnimeList;
+        await userWithAnimes.save();
+        res.json({ error: null, data: 'Anime removed successfully.' });
+    } catch (e) {
+        console.error('Failed to delete anime');
+        res.json({ error: e, message: 'Error' });
+    }
 })
 
 export default router

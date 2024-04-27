@@ -10,7 +10,9 @@ import session from 'express-session';
 await mongoose.connect(process.env.DSN)
 
 //create express
-const app = express()
+const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
+const app = express();
+const PORT = process.env.PORT || 23189;
 const baseURL = process.env.BASE_URL;
 
 //use express-session
@@ -24,32 +26,28 @@ app.use(session({
     }
 }));
 
+//serve static file
+app.use(express.static(path.join(__dirname, 'public')))
+
 function ensureAuthenticated(req, res, next) {
+    if (req.path === '/login.html') {
+        return next();
+    }
     if (req.session && req.session.user) {
-        next();
+        return next();
     } else {
         res.redirect(`${baseURL}/login.html`);
     }
 }
 
-//serve static file
-const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
-app.use(express.static(path.join(__dirname, 'public')))
+
+app.use('/private', ensureAuthenticated, express.static(path.join(__dirname, 'private')));
 
 // add api routes to /api
 import apiRoutes from './routes/apiRoutes.mjs'
 app.use('/api', apiRoutes)
 
-// app.get('/login.html', (req, res) => {
-//     res.sendFile(path.join(__dirname, 'public/login.html'));
-// });
-
-// app.get('/following-add.html', ensureAuthenticated, (req, res) => {
-//     res.sendFile(path.join(__dirname, 'public/following-add.html'));
-// });
-
 //listen
-const PORT = process.env.PORT || 23189;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
