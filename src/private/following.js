@@ -1,61 +1,4 @@
-document.addEventListener('DOMContentLoaded', main);
-
-async function main() {
-    const createBtn = document.querySelector('#create');
-    createBtn.addEventListener('click', handleShowForm);
-    const showBtn = document.querySelector('#show');
-    showBtn.addEventListener('click', handleShowAll);
-
-    const toFollowing = document.querySelector("#followingList");
-    const toForum = document.querySelector("#Forum");
-
-    toFollowing.addEventListener('click', function () {
-        window.location.href = 'following.html';
-    });
-
-    toForum.addEventListener('click', function () {
-        window.location.href = 'forum.html';
-    });
-
-    //loading data
-    const table = document.querySelector("#allAnime");
-    const res = await fetch('/api/addAnime');
-    const animes = await res.json();
-    const divs = animes.map(m => {
-        const animeBlock = document.createElement('div');
-        animeBlock.className = "animeSearch";
-        animeBlock.id = m.id;
-
-        const div = document.createElement('div');
-        div.textContent = `${m.name}`;
-        const button = document.createElement('button');
-        const content = document.createTextNode("Add");
-        button.appendChild(content);
-        button.addEventListener("click", handleAppend);
-
-        animeBlock.appendChild(div);
-        animeBlock.appendChild(button);
-
-        return animeBlock;
-    })
-    divs.forEach(div => {
-        table.appendChild(div);
-    });
-}
-
-function handleShowForm(evt){
-    const form = document.querySelector("#formToCreate");
-    form.style.display = "block";
-    const submit = document.querySelector("#formSubmit");
-    submit.addEventListener('click', handleAdd);
-}
-
-function handleShowAll(evt){
-    const table = document.querySelector("#allAnime");
-    table.style.display = "block";
-}
-
-async function handleAdd(evt){
+async function handleAdd(evt) {
     evt.preventDefault();
 
     const name = document.getElementById('name').value;
@@ -119,12 +62,26 @@ async function handleAdd(evt){
         const table = document.querySelector("#allAnime");
         table.appendChild(animeBlock);
     } else {
-        console.log('data was not saved')
+        console.log('data was not saved');
     }
 }
 
+function handleShowForm() {
+    const form = document.querySelector("#formToCreate");
+    form.style.display = "block";
+    const submit = document.querySelector("#formSubmit");
+    submit.addEventListener('click', handleAdd);
+}
+
+function handleShowAll() {
+    const table = document.querySelector("#allAnime");
+    table.style.display = "block";
+}
+
+
+
 //handle append anime to user's database
-async function handleAppend(evt){
+async function handleAppend() {
     const animeId = this.parentNode.id;
     const animeData = {
         id: animeId
@@ -141,14 +98,12 @@ async function handleAppend(evt){
     const res = await fetch('/api/addAnimeToUser', options);
     const result = await res.json();
     let content = "";
-    if(result.error){
+    if (result.error) {
         content = "Could not saved.";
+    } else if (result.data === "saved") {
+        content = "Have added this anime to your following list";
     } else {
-        if(result.data === "saved"){
-            content = "Have added this anime to your following list";
-        } else {
-            content = "This anime is already in your following list";
-        }
+        content = "This anime is already in your following list";
     }
     const alert = document.createElement('div');
     alert.className = "standard";
@@ -157,3 +112,50 @@ async function handleAppend(evt){
     const body = document.querySelector("body");
     body.appendChild(alert);
 }
+
+async function main() {
+    const createBtn = document.querySelector('#create');
+    createBtn.addEventListener('click', handleShowForm);
+    const showBtn = document.querySelector('#show');
+    showBtn.addEventListener('click', handleShowAll);
+
+    const toFollowing = document.querySelector("#followingList");
+    const toForum = document.querySelector("#Forum");
+
+    toFollowing.addEventListener('click', function () {
+        window.location.href = 'following.html';
+    });
+
+    toForum.addEventListener('click', function () {
+        window.location.href = 'forum.html';
+    });
+
+    //loading data
+    const table = document.querySelector("#allAnime");
+    const res = await fetch('/api/addAnime');
+    const animes = await res.json();
+    const divs = animes.map(m => {
+        const animeBlock = document.createElement('div');
+        animeBlock.className = "animeSearch";
+        animeBlock.id = m.id;
+
+        const div = document.createElement('div');
+        div.textContent = `${m.name}`;
+        const button = document.createElement('button');
+        const content = document.createTextNode("Add");
+        button.appendChild(content);
+        button.addEventListener("click", handleAppend);
+
+        animeBlock.appendChild(div);
+        animeBlock.appendChild(button);
+
+        return animeBlock;
+    });
+    divs.forEach(div => {
+        table.appendChild(div);
+    });
+}
+
+
+
+document.addEventListener('DOMContentLoaded', main);

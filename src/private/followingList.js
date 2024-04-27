@@ -1,4 +1,27 @@
-document.addEventListener('DOMContentLoaded', main);
+async function handleDelete() {
+    const thisParent = this.parentNode;
+    const bigParent = thisParent.parentNode;
+    const animeId = thisParent.parentNode.id;
+    const animeData = {
+        id: animeId
+    };
+
+    const options = {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(animeData)
+    };
+
+    const res = await fetch('/api/deleteAnime', options);
+    const result = await res.json();
+    if (result.error) {
+        console.log("Failed to delete");
+    } else {
+        bigParent.style.display = "none";
+    }
+}
 
 async function main() {
     //loading data
@@ -23,7 +46,7 @@ async function main() {
             if (m.imageUrl) {
                 image.src = `${m.imageUrl}`;
             } else {
-                image.src = "./notfind.png"
+                image.src = "../images/notfind.png";
             }
             image.alt = 'No image';
             image.className = "anime-image";
@@ -32,7 +55,7 @@ async function main() {
 
             const begin = document.createElement('div');
             begin.className = "m-2";
-            const date = m.startingTime.split('T')[0]
+            const date = m.startingTime.split('T')[0];
             begin.textContent = `Beginning date: ${date}`;
             animeBlock.appendChild(begin);
 
@@ -66,7 +89,7 @@ async function main() {
             animeBlock.appendChild(btnDeleteBlock);
 
             return animeBlock;
-        })
+        });
         const allAnime = document.querySelector(".animeBlock");
         divs.forEach(div => {
             allAnime.appendChild(div);
@@ -93,27 +116,4 @@ async function main() {
     });
 }
 
-async function handleDelete(evt){
-    const thisParent = this.parentNode;
-    const bigParent = thisParent.parentNode;
-    const animeId = thisParent.parentNode.id;
-    const animeData = {
-        id: animeId
-    };
-
-    const options = {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(animeData)
-    };
-
-    const res = await fetch('/api/deleteAnime', options);
-    const result = await res.json();
-    if(result.error){
-        console.log("Failed to delete");
-    } else {
-        bigParent.style.display = "none";
-    }
-}
+document.addEventListener('DOMContentLoaded', main);

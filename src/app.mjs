@@ -27,7 +27,9 @@ app.use(session({
 }));
 
 //serve static file
-app.use(express.static(path.join(__dirname, 'public')))
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'assets')));
+app.use(express.static(path.join(__dirname, '..', 'dist')));
 
 function ensureAuthenticated(req, res, next) {
     if (req.path === '/login.html') {

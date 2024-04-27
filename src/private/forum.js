@@ -1,5 +1,7 @@
-document.addEventListener('DOMContentLoaded', main);
-
+async function handleForum() {
+    const animeId = this.id;
+    window.location.href = `eachForum.html?animeId=${animeId}`;
+}
 async function main() {
     //loading data
     const table = document.querySelector("#animeTableBody");
@@ -40,7 +42,5 @@ async function main() {
     });
 }
 
-async function handleForum(evt){
-    const animeId = this.id;
-    window.location.href = `eachForum.html?animeId=${animeId}`;
-}
+document.addEventListener('DOMContentLoaded', main);
+

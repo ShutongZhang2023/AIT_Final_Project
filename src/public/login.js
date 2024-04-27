@@ -1,9 +1,4 @@
-document.addEventListener('DOMContentLoaded', main);
 
-async function main() {
-    document.querySelector("#loginBtn").addEventListener("click", loginHandler);
-    document.querySelector("#registerBtn").addEventListener("click", registerHandler);
-}
 
 async function loginHandler(evt){
     evt.preventDefault();
@@ -90,4 +85,10 @@ async function registerHandler(evt) {
     }
 }
 
-main();
+
+async function main() {
+    document.querySelector("#loginBtn").addEventListener("click", loginHandler);
+    document.querySelector("#registerBtn").addEventListener("click", registerHandler);
+}
+
+document.addEventListener('DOMContentLoaded', main);
